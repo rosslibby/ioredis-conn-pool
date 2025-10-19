@@ -1,5 +1,6 @@
 import type { Options as PoolOptions } from 'generic-pool';
-import type { RedisOptions } from 'ioredis';
+import type { Redis, RedisOptions } from 'ioredis';
+import { RedisPool } from '.';
 
 export interface RedisPoolOptions {
   redis: RedisOptions;
@@ -13,6 +14,9 @@ export interface ILogger {
   info(...args: any[]): void;
   debug(...args: any[]): void;
 }
+
+export type PoolClients = Record<string, RedisPool>;
+export type RedisClients = Record<string, Redis>;
 
 export {
   PoolOptions,
